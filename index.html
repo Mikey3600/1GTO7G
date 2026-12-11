@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WIRELESS — The Evolution of Mobile Communication, 1G to 7G</title>
+    <meta name="description"
+        content="An interactive history of mobile communication from 1G to 7G: technologies, frequencies, data rates, comparisons, and clearly labelled projections for 6G and 7G.">
+
+    <!-- Google Fonts: Syne, Sora, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Sora:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ====== NAVIGATION ====== -->
+    <nav class="nav-fixed" id="navigation" aria-label="Main">
+        <div class="nav-inner">
+            <a href="#portal" class="nav-wordmark">WIRELESS<span class="accent-amber">.</span></a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#portal" class="nav-link">PORTAL</a>
+                <a href="#deck" class="nav-link">DECK</a>
+                <a href="#chapters" class="nav-link">CHAPTERS</a>
+                <a href="#roster" class="nav-link">ROSTER</a>
+                <a href="#compare" class="nav-link">COMPARE</a>
+                <a href="#futures" class="nav-link">FUTURES</a>
+                <a href="#sources" class="nav-link">SOURCES</a>
+            </div>
+
+            <a href="#deck" class="nav-cta">THE DECK</a>
+
+            <button class="nav-menu-btn" id="navMenuBtn" aria-label="Open menu" aria-expanded="false"
+                aria-controls="navOverlay">
+                <span></span><span></span>
+            </button>
+        </div>
+
+        <div class="nav-progress-bar" id="navProgress" aria-hidden="true"></div>
+
+        <div class="nav-generation-pill" id="genPill" role="group" aria-label="Jump to generation chapter">
+            <button class="gen-label" data-gen="1G">1G</button>
+            <button class="gen-label" data-gen="2G">2G</button>
+            <button class="gen-label" data-gen="3G">3G</button>
+            <button class="gen-label" data-gen="4G">4G</button>
+            <button class="gen-label" data-gen="5G">5G</button>
+            <button class="gen-label gen-future" data-gen="6G">6G</button>
+            <button class="gen-label gen-future" data-gen="7G">7G</button>
+        </div>
+    </nav>
+
+    <!-- Mobile overlay menu -->
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true">
+        <a href="#portal" class="nav-overlay-link">Portal</a>
+        <a href="#deck" class="nav-overlay-link">Deck</a>
+        <a href="#chapters" class="nav-overlay-link">Chapters</a>
+        <a href="#roster" class="nav-overlay-link">Roster</a>
+        <a href="#compare" class="nav-overlay-link">Compare</a>
+        <a href="#futures" class="nav-overlay-link">Futures</a>
+        <a href="#sources" class="nav-overlay-link">Sources</a>
+    </div>
+
+    <main>
+
+        <!-- ====== PORTAL HERO (tall section, sticky stage inside) ====== -->
+        <section class="portal-hero" id="portal" aria-label="Introduction">
+            <div class="portal-stage">
+                <canvas id="signalFieldCanvas" class="portal-canvas" role="img"
+                    aria-label="Animated signal field that changes from a slow analog wave to dense digital signals as you scroll"></canvas>
+
+                <div class="portal-duotone" aria-hidden="true"></div>
+                <div class="portal-veil" aria-hidden="true"></div>
+
+                <div class="portal-panel portal-panel-left" aria-hidden="true"></div>
+                <div class="portal-panel portal-panel-right" aria-hidden="true"></div>
+
+                <div class="portal-dot portal-dot-amber" aria-hidden="true"></div>
+                <div class="portal-dot portal-dot-teal" aria-hidden="true"></div>
+
+                <h1 class="portal-title" id="portalTitle">
+                    <span class="portal-title-part" data-part="wire">WIRE</span><span class="portal-title-part"
+                        data-part="less">LESS</span>
+                    <span class="visually-hidden"> — The Evolution of Mobile Communication, 1G to 7G</span>
+                </h1>
+
+                <div class="portal-metadata portal-metadata-tl">
+                    <div class="portal-meta-line">1979 — NTT TOKYO</div>
+                    <div class="portal-meta-line">ANALOG FDMA</div>
+                </div>
+
+                <div class="portal-metadata portal-metadata-tr">
+                    <div class="portal-meta-line">~2.4 KBPS</div>
+                    <div class="portal-meta-line">→ 20 GBPS (IMT-2020 PEAK)</div>
+                </div>
+
+                <div class="portal-metadata portal-metadata-bl">
+                    <div class="portal-meta-line">7 GENERATIONS</div>
+                    <div class="portal-meta-line">5 DEPLOYED · 2 ENVISIONED</div>
+                </div>
+
+                <div class="portal-metadata portal-metadata-br" aria-live="polite">
+                    <div class="portal-meta-line" id="portalCurrentGen">1G</div>
+                    <div class="portal-meta-line" id="portalCurrentEra">1979–1990s</div>
+                </div>
+
+                <div class="portal-scroll-hint" aria-hidden="true">SCROLL TO OPEN</div>
+            </div>
+        </section>
+
+        <!-- ====== STATEMENT FOLD ====== -->
+        <section class="statement-fold" id="statement">
+            <div class="statement-inner">
+                <div class="statement-label">THESIS</div>
+
+                <h2 class="statement-heading">
+                    Every decade, the same question — how much can we fit <span class="accent-amber">into the
+                        air?</span>
+                </h2>
+
+                <div class="statement-numeral" aria-hidden="true">01</div>
+
+                <svg class="statement-spectrum" viewBox="0 0 200 200" aria-hidden="true">
+                    <circle cx="100" cy="100" r="80" fill="none" stroke="#EDE7DC" stroke-width="0.5" opacity="0.25" />
+                    <circle cx="100" cy="100" r="60" fill="none" stroke="#E8913C" stroke-width="1" opacity="0.5" />
+                    <circle cx="100" cy="100" r="40" fill="none" stroke="#2E6B72" stroke-width="1" opacity="0.5" />
+                    <circle cx="100" cy="100" r="20" fill="none" stroke="#EDE7DC" stroke-width="0.5" opacity="0.25" />
+                </svg>
+
+                <div class="statement-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" data-stat="speedJump">0×</div>
+                        <div class="stat-label">speed jump<br>1G → 5G peak target</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" data-stat="yearsFrom1Gto5G">0</div>
+                        <div class="stat-label">years<br>1979 → 2019</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" data-stat="device5GTarget">0</div>
+                        <div class="stat-label">5G device<br>target per km²</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" data-stat="generations">0</div>
+                        <div class="stat-label">generations<br>5 established · 2 future</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== THE DECK ====== -->
+        <section class="deck-section" id="deck">
+            <div class="deck-container">
+                <div class="deck-left">
+                    <div class="section-label">02 — THE DECK</div>
+                    <h2 class="deck-headline">SEVEN GENERATIONS,<br>ONE STACK</h2>
+                    <p class="deck-lede">
+                        Each card holds a generation: when it launched, how it worked, what it changed, and what it
+                        couldn't do. Throw them aside to move through time.
+                    </p>
+                    <div class="deck-buttons">
+                        <button class="btn btn-primary" id="deckStartBtn">Start at 1G</button>
+                        <button class="btn btn-secondary" id="deckJump6GBtn">Jump to 6G</button>
+                    </div>
+                </div>
+
+                <div class="deck-right">
+                    <div class="deck-stack" id="deckStack" tabindex="0" role="region" aria-roledescription="card deck"
+                        aria-label="Generation cards. Use left and right arrow keys to move through them.">
+                        <!-- Cards injected by script.js -->
+                    </div>
+                    <div class="deck-hint">Drag left/right · arrow keys · or tap a dot</div>
+                    <div class="deck-progress-dots" id="deckDots" role="tablist" aria-label="Choose generation card">
+                        <!-- Dots injected by script.js -->
+                    </div>
+                    <div class="visually-hidden" id="deckLive" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== CHAPTERS (7 full-height sections, one per generation) ====== -->
+        <section class="chapters-wrapper" id="chapters" aria-label="Generation chapters">
+            <!-- Chapters injected by script.js; each chapter gets id="chapter-1G" ... "chapter-7G" -->
+        </section>
+
+        <!-- ====== ROSTER ====== -->
+        <section class="roster-section" id="roster">
+            <div class="roster-inner">
+                <div class="section-label">04 — ROSTER</div>
+                <h2 class="roster-headline">ROSTER</h2>
+
+                <div class="roster-filters" id="rosterFilters" role="group" aria-label="Filter generations by category">
+                    <!-- Filter buttons injected by script.js from FILTERS -->
+                </div>
+
+                <div class="roster-rows" id="rosterRows">
+                    <!-- Accordion rows injected by script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== COMPARE ====== -->
+        <section class="compare-section" id="compare">
+            <div class="compare-inner">
+                <div class="section-label">05 — COMPARE</div>
+                <h2 class="compare-headline">COMPARE</h2>
+
+                <!-- (a) Milestones table -->
+                <div class="compare-subsection">
+                    <h3 class="compare-subheading">Milestones</h3>
+                    <div class="milestones-table-wrapper">
+                        <table class="milestones-table" id="milestonesTable">
+                            <caption class="visually-hidden">Key milestones in mobile communication, sortable by year or
+                                generation</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col"><button class="sort-btn" data-sort="year"
+                                            aria-label="Sort by year">Year</button></th>
+                                    <th scope="col">Event</th>
+                                    <th scope="col">Place</th>
+                                    <th scope="col"><button class="sort-btn" data-sort="generation"
+                                            aria-label="Sort by generation">Generation</button></th>
+                                </tr>
+                            </thead>
+                            <tbody id="milestonesBody">
+                                <!-- Rows injected by script.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- (b) Comparison matrix -->
+                <div class="compare-subsection">
+                    <h3 class="compare-subheading">Comparison Matrix</h3>
+                    <div class="matrix-toggles" id="matrixToggles" role="group"
+                        aria-label="Show or hide generation columns">
+                        <!-- Column toggle buttons injected by script.js -->
+                    </div>
+                    <div class="matrix-wrapper">
+                        <table class="matrix-table" id="matrixTable">
+                            <caption class="visually-hidden">Generations compared by technology, access scheme,
+                                frequency, data rate, latency and key use</caption>
+                            <!-- thead/tbody injected by script.js -->
+                        </table>
+                    </div>
+                </div>
+
+                <!-- (c) Duel view -->
+                <div class="compare-subsection">
+                    <h3 class="compare-subheading">Duel: Choose 2 Generations</h3>
+                    <div class="duel-controls">
+                        <div class="duel-select-group">
+                            <label for="duelGen1">Generation A</label>
+                            <select id="duelGen1"></select>
+                        </div>
+                        <span class="duel-vs" aria-hidden="true">VS</span>
+                        <div class="duel-select-group">
+                            <label for="duelGen2">Generation B</label>
+                            <select id="duelGen2"></select>
+                        </div>
+                    </div>
+                    <div class="duel-view" id="duelView" aria-live="polite">
+                        <!-- Duel comparison injected by script.js -->
+                    </div>
+                </div>
+
+                <!-- (d) Download Race -->
+                <div class="compare-subsection">
+                    <h3 class="compare-subheading">Download Race</h3>
+                    <p class="compare-caption">Theoretical peak rates; real-world speeds are far lower. 6G values are
+                        projected research targets.</p>
+                    <div class="download-race-controls">
+                        <label for="fileSizeSlider" class="visually-hidden">File size, from 5 MB to 100 GB</label>
+                        <input type="range" id="fileSizeSlider" class="file-size-slider" min="0" max="100" value="30">
+                        <div class="file-size-readout" id="fileSizeReadout" aria-live="polite">50 MB</div>
+                    </div>
+                    <div class="download-race-presets" role="group" aria-label="File size presets">
+                        <button class="btn btn-ghost" data-preset-mb="5">Song · 5 MB</button>
+                        <button class="btn btn-ghost" data-preset-mb="2000">HD movie · 2 GB</button>
+                        <button class="btn btn-ghost" data-preset-mb="50000">Game · 50 GB</button>
+                    </div>
+                    <div class="download-race-bars" id="downloadRaceBars" aria-live="polite">
+                        <!-- Bars injected by script.js -->
+                    </div>
+                </div>
+
+                <!-- (e) Data-rate chart -->
+                <div class="compare-subsection">
+                    <h3 class="compare-subheading">Peak Data Rate Evolution (log scale)</h3>
+                    <svg class="data-rate-chart" id="dataRateChart" viewBox="0 0 1000 400"
+                        preserveAspectRatio="xMidYMid meet" role="img"
+                        aria-label="Peak data rates from 1G to 5G on a logarithmic scale, with the 6G research target shown dashed. 7G has no defined data rate.">
+                        <!-- Chart drawn by script.js -->
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== FUTURES (6G & 7G) ====== -->
+        <section class="futures-section" id="futures">
+            <div class="futures-inner">
+                <div class="section-label">06 — FUTURES</div>
+                <h2 class="futures-headline">FUTURES</h2>
+
+                <div class="futures-panels">
+                    <article class="futures-panel futures-panel-6g">
+                        <div class="futures-status-tag futures-projection">PROJECTION · ITU IMT-2030</div>
+                        <h3 class="futures-name">6G</h3>
+                        <div class="futures-content">
+                            <div class="futures-subsection">
+                                <h4>Envisioned</h4>
+                                <ul id="futures6GEnvisioned"></ul>
+                            </div>
+                            <div class="futures-subsection">
+                                <h4>Bodies working on it</h4>
+                                <ul id="futures6GBodies"></ul>
+                            </div>
+                            <div class="futures-subsection">
+                                <h4>Expected timeline</h4>
+                                <p id="futures6GTimeline">Commercial deployment widely expected around 2030
+                                    (projection).</p>
+                            </div>
+                            <div class="futures-subsection">
+                                <h4>Research targets (not standardised)</h4>
+                                <ul id="futures6GTargets"></ul>
+                            </div>
+                            <div class="futures-subsection">
+                                <h4>Open challenges</h4>
+                                <ul id="futures6GChallenges"></ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="futures-panel futures-panel-7g">
+                        <div class="futures-status-tag futures-speculative">SPECULATIVE · NO STANDARD EXISTS</div>
+                        <h3 class="futures-name">7G</h3>
+                        <div class="futures-content">
+                            <div class="futures-subsection">
+                                <h4>Speculated ideas</h4>
+                                <ul id="futures7GIdeas"></ul>
+                            </div>
+                            <div class="futures-subsection">
+                                <h4>Why it stays speculative</h4>
+                                <ul id="futures7GLimits"></ul>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="futures-quiz">
+                    <h3 class="quiz-headline">Fact or Projection?</h3>
+                    <p class="quiz-desc">For each statement, choose FACT or PROJECTION.</p>
+                    <div class="quiz-items" id="quizItems">
+                        <!-- Quiz items injected by script.js -->
+                    </div>
+                    <div class="quiz-score" id="quizScore" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== SOURCES ====== -->
+        <section class="sources-section" id="sources">
+            <div class="sources-inner">
+                <div class="section-label">07 — SOURCES</div>
+                <h2 class="sources-headline">SOURCES</h2>
+                <ol class="sources-list" id="sourcesList">
+                    <!-- Sources injected by script.js -->
+                </ol>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ====== CLOSE ====== -->
+    <footer class="close-section" id="close">
+        <div class="close-inner">
+            <div>
+                <h2 class="close-headline">THE AIR IS NOT FULL YET.</h2>
+                <p class="close-tagline">1G to 5G are built. 6G is being defined. 7G is still a question.</p>
+            </div>
+            <div class="close-buttons">
+                <button class="btn btn-secondary" id="closeBackBtn">Back to 1G</button>
+                <button class="btn btn-secondary" id="closeSourcesBtn">Sources</button>
+            </div>
+        </div>
+
+        <div class="close-footer">
+            <p class="close-credit">Built by Anirudh· KIIT University · Activity 1</p>
+        </div>
+
+        <div class="close-wordmark" aria-hidden="true">WIRELESS</div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
